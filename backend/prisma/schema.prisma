@@ -1,0 +1,52 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Rfp {
+  id             String     @id @default(cuid())
+  title          String
+  description    String
+  budget         Float?
+  deliveryDays   Int?
+  paymentTerms   String?
+  warrantyMonths Int?
+  status         String     @default("OPEN")
+  createdAt      DateTime   @default(now())
+  updatedAt      DateTime   @updatedAt
+
+  proposals      Proposal[]
+}
+
+model Vendor {
+  id        String     @id @default(cuid())
+  name      String
+  email     String     @unique
+  phone     String?
+  notes     String?
+  createdAt DateTime   @default(now())
+
+  proposals Proposal[]
+}
+
+model Proposal {
+  id               String   @id @default(cuid())
+  rfpId            String
+  vendorId         String
+  totalPrice       Float?
+  laptopUnitPrice  Float?
+  monitorUnitPrice Float?
+  deliveryDays     Int?
+  warrantyMonths   Int?
+  paymentTerms     String?
+  rawEmailText     String
+  aiParsedJson     String?
+  createdAt        DateTime @default(now())
+
+  rfp    Rfp    @relation(fields: [rfpId], references: [id])
+  vendor Vendor @relation(fields: [vendorId], references: [id])
+}
