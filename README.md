@@ -214,8 +214,7 @@ Base URL: http://localhost:4000
 
 ### 5.1 RFP endpoints
 
-1. POST /api/rfps/from-text
-Create an RFP from natural language using AI.
+1. POST /api/rfps/from-text : Create an RFP from natural language using AI.
 
 Request:
 
@@ -253,8 +252,7 @@ Response:
 ```
 
 
-2. GET /api/rfps
-List all RFPs.
+2. GET /api/rfps : List all RFPs.
 
 ```json
 [
@@ -273,8 +271,7 @@ List all RFPs.
 ```
 
 
-3. GET /api/rfps/:id/comparison
-Run AI comparison for all proposals of a given RFP.
+3. GET /api/rfps/:id/comparison : Run AI comparison for all proposals of a given RFP.
 
 ```json
 {
@@ -301,8 +298,7 @@ Run AI comparison for all proposals of a given RFP.
 
 ### 5.2 Vendor endpoints
 
-1. POST /api/vendors
-Create a vendor.
+1. POST /api/vendors : Create a vendor.
 
 ```json
 {
@@ -315,13 +311,11 @@ Create a vendor.
 
 Response: the created vendor object.
 
-2. GET /api/vendors
-List all vendors.
+2. GET /api/vendors : List all vendors.
 
 ### 5.3 Sending RFP emails
 
-1. POST /api/rfps/:id/send-emails
-Send the selected RFP to one or more vendors via Mailtrap SMTP.
+1. POST /api/rfps/:id/send-emails : Send the selected RFP to one or more vendors via Mailtrap SMTP.
 
 ```json
 {
@@ -348,8 +342,7 @@ Response:
 
 ### 5.4 Proposals endpoints
 
-1. POST /api/proposals/from-email
-Create a proposal by parsing vendor email text with AI.
+1. POST /api/proposals/from-email : Create a proposal by parsing vendor email text with AI.
 
 ```json
 {
@@ -359,8 +352,9 @@ Create a proposal by parsing vendor email text with AI.
 }
 ```
 
-```json
 Response:
+
+```json
 {
   "proposal": {
     "id": "cmisl7cc2000185yq6d5npoi1",
@@ -387,8 +381,7 @@ Response:
 }
 ```
 
-2. GET /api/proposals?rfpId=...
-List proposals for a given RFP, including vendor info.
+2. GET /api/proposals?rfpId=... : List proposals for a given RFP, including vendor info.
 
 ---
 
